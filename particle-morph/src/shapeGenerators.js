@@ -1,6 +1,5 @@
 import * as THREE from 'three';
 
-/* ── Helper: merge geometries into a single BufferGeometry ── */
 function mergeParts(geometries) {
   let total = 0;
   for (const g of geometries) total += g.attributes.position.count * 3;
@@ -15,14 +14,10 @@ function mergeParts(geometries) {
   return geo;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   1.  INDIUM LOGO  –  three-armed triskelion
-   ═══════════════════════════════════════════════════════════════ */
 export function createIndiumLogoGeometry() {
   const parts = [];
   const tubeR = 0.09;
 
-  // One arm: starts at centre, goes outward, hooks clockwise
   const basePoints = [
     new THREE.Vector3(0, 0, 0),
     new THREE.Vector3(0.02, 0.22, 0),
@@ -47,43 +42,34 @@ export function createIndiumLogoGeometry() {
     const tube = new THREE.TubeGeometry(curve, 80, tubeR, 12, false);
     parts.push(tube);
 
-    // Rounded end-cap
     const end = rotated[rotated.length - 1];
     const cap = new THREE.SphereGeometry(tubeR, 10, 10);
     cap.translate(end.x, end.y, end.z);
     parts.push(cap);
   }
 
-  // Central junction sphere
   const hub = new THREE.SphereGeometry(tubeR * 1.4, 14, 14);
   parts.push(hub);
 
   return mergeParts(parts);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   2.  LIGHT BULB  –  glass bulb + neck + screw-base + filament
-   ═══════════════════════════════════════════════════════════════ */
 export function createLightBulbGeometry() {
   const p = [];
 
-  // Glass bulb (elongated sphere)
   const bulb = new THREE.SphereGeometry(0.5, 36, 36);
   bulb.scale(1, 1.2, 1);
   bulb.translate(0, 0.35, 0);
   p.push(bulb);
 
-  // Neck
   const neck = new THREE.CylinderGeometry(0.28, 0.17, 0.22, 20, 6);
   neck.translate(0, -0.3, 0);
   p.push(neck);
 
-  // Screw-base body
   const base = new THREE.CylinderGeometry(0.17, 0.13, 0.32, 16, 8);
   base.translate(0, -0.58, 0);
   p.push(base);
 
-  // Screw ridges (torus rings)
   for (let r = 0; r < 5; r++) {
     const ridge = new THREE.TorusGeometry(0.165 - r * 0.008, 0.018, 6, 24);
     ridge.rotateX(Math.PI / 2);
@@ -91,13 +77,11 @@ export function createLightBulbGeometry() {
     p.push(ridge);
   }
 
-  // Base tip
   const tip = new THREE.SphereGeometry(0.07, 10, 10);
   tip.scale(1, 1.3, 1);
   tip.translate(0, -0.8, 0);
   p.push(tip);
 
-  // Filament coil inside bulb
   const coilPts = [];
   const coils = 5;
   const coilR = 0.07;
@@ -117,7 +101,6 @@ export function createLightBulbGeometry() {
     p.push(filament);
   }
 
-  // Support wires
   const w1 = new THREE.CylinderGeometry(0.007, 0.007, 0.45, 4, 6);
   w1.translate(-0.04, 0.05, 0);
   p.push(w1);
@@ -128,12 +111,8 @@ export function createLightBulbGeometry() {
   return mergeParts(p);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   3.  HEART  –  classic 3D heart via parametric curve + extrude
-   ═══════════════════════════════════════════════════════════════ */
 export function createHeartGeometry() {
-  // Heart parametric: x=16sin³t  y=13cos t – 5cos 2t – 2cos 3t – cos 4t
-  const s = 0.055; // scale factor
+  const s = 0.055;
   const outline = [];
 
   for (let t = 0; t <= Math.PI * 2 + 0.01; t += 0.04) {

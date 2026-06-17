@@ -1,4 +1,4 @@
-const TRIGGER_MODE = 'scroll'; // 'scroll' or 'buttons'
+const TRIGGER_MODE = 'scroll';
 
 export function setupControls(morphSystem, camera, scene) {
   const shapeNameEl = document.getElementById('shape-name');
@@ -70,7 +70,6 @@ export function setupControls(morphSystem, camera, scene) {
     btnPrev.addEventListener('click', goPrev);
   }
 
-  // Mouse parallax
   const mouse = { x: 0, y: 0 };
   const baseCamPos = { x: camera.position.x, y: camera.position.y };
   const PARALLAX_RANGE = 0.4;
@@ -89,7 +88,6 @@ export function setupControls(morphSystem, camera, scene) {
     camera.lookAt(scene.position);
   }
 
-  // Ambient rotation
   const ROTATION_SPEED = 0.003;
 
   function updateRotation(pointsMesh) {
